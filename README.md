@@ -33,11 +33,32 @@
 
 ## 화면
 
-| TRDP 송수신 | TCP 송신 | UDP Raw 송신 |
-|---|---|---|
-| ![TRDP 모드](docs/images/trdp.png) | ![TCP 모드](docs/images/tcp.png) | ![UDP Raw 모드](docs/images/udp_raw.png) |
+두 가지 모드로 동작합니다. 모든 화면은 다크 모드이고, 실제 장비 대신 더미 패킷을 넣어 렌더링했습니다(IP, ComID, UUID, 차량명 모두 가상 값).
 
-*루프백(127.0.0.1) 환경에서 기본값으로 렌더링한 화면입니다. 실제 장비 데이터는 포함하지 않았습니다.*
+### Mode 1. 통신 송수신 · 데이터 분석
+
+TRDP PD/MD 패킷을 직접 만들어 보내고, 들어오는 패킷을 송신원별로 모아 실시간으로 확인합니다.
+
+![Mode 1 - 통신 송수신](docs/images/mode1_comm.png)
+
+- **TX**: ComID, 목적지, 페이로드(`{count}`, `{bcc1}` 자리표시자)를 지정해 단발 또는 주기 전송
+- **RX**: 송신원 IP·ComID별로 행을 나눠 길이와 수신 수를 표시하고, 행마다 캡처 시작/중지와 CSV 내보내기
+- **데이터 분석**: 수신 페이로드에서 원하는 필드를 골라 시간축 그래프로 겹쳐 보기 (송신원·ComID별 시리즈)
+
+![Mode 1 - 수신 데이터 그래프](docs/images/mode1_graph.png)
+
+### Mode 2. ECSC-ECSP · 열차 구성정보 제어 & 모니터링
+
+열차 편성 관리 장비(ECSP)에 제어 텔레그램을 보내고, 장비가 알려주는 열차 구성정보(TTDB)를 받아 편성도와 필드 단위로 보여줍니다.
+
+| 제어 & 상태 모니터링 | 열차 구성정보 (Operational Directory) |
+|---|---|
+| ![Mode 2 - 제어](docs/images/mode2_ecsc_control.png) | ![Mode 2 - 편성도](docs/images/mode2_ecsc_topology.png) |
+
+- **제어**: Leading Request / Inhibit / Sleep Mode를 토글해 Control Telegram(ComID 120)을 주기 전송
+- **상태 모니터링**: ComID 100(TTDB 상태), 121(ECSP 상태)을 받아 trnDirState, etbLeadState 같은 값을 의미와 함께 색으로 표시
+- **구성정보 조회**: ComID 102~110 요청을 보내고, 응답(103·109 등)으로 Consist와 차량 배치를 A End ~ B End 편성도로 그림 (Lead Car 표시 포함)
+- **패킷 상세**: Packet Log의 행을 누르면 필드 트리와 Raw Hex가 나오고, 필드를 고르면 해당 바이트 구간이 강조됨
 
 ## 주요 기능
 
