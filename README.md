@@ -48,9 +48,16 @@ TRDP PD/MD 패킷을 직접 만들어 보내고, 들어오는 패킷을 송신�
 
 열차 편성 관리 장비(ECSP)에 제어 텔레그램을 보내고, 장비가 알려주는 열차 구성정보(TTDB)를 받아 편성도와 필드 단위로 보여줍니다.
 
-| 제어 & 상태 모니터링 | 열차 구성정보 (Operational Directory) |
-|---|---|
-| ![Mode 2 - 제어](docs/images/mode2_ecsc_control.png) | ![Mode 2 - 편성도](docs/images/mode2_ecsc_topology.png) |
+<table>
+  <tr>
+    <th width="50%">제어 & 상태 모니터링</th>
+    <th width="50%">열차 구성정보 (Operational Directory)</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/mode2_ecsc_control.png" width="100%" alt="Mode 2 - 제어"></td>
+    <td width="50%"><img src="docs/images/mode2_ecsc_topology.png" width="100%" alt="Mode 2 - 편성도"></td>
+  </tr>
+</table>
 
 - **제어**: Leading Request / Inhibit / Sleep Mode를 토글해 Control Telegram(ComID 120)을 주기 전송
 - **상태 모니터링**: ComID 100(TTDB 상태), 121(ECSP 상태)을 받아 trnDirState, etbLeadState 같은 값을 의미와 함께 색으로 표시
@@ -112,7 +119,7 @@ flowchart LR
 
 ## 실제 시험 방식
 
-시험용 노트북에 BlueWhale을 설치하고 이더넷으로 실제 장비에 연결해 사용했습니다.
+BlueWhale을 설치한 PC를 이더넷으로 열차 통신망 스위치와 실제 제어기 보드에 연결해 시험했습니다.
 
 ![시험 구성](docs/images/test_setup.png)
 
@@ -120,7 +127,7 @@ flowchart LR
 PC를 차량의 TCN 스위치 포트에 이더넷으로 연결해 실제 망에 참여했습니다. 장비들이 주기적으로 보내는 PD 패킷을 송신원·ComID별로 모아 확인하고, ECSP·TTDB에 MD 요청을 보내 열차 편성 구성정보를 받아왔습니다. Lead / Inhibit / Sleep 제어 텔레그램을 보낸 뒤 장비 상태가 실제로 바뀌는지 ComID 100·121로 확인했습니다.
 
 **② 제어기 보드에 직접 연결해 통신 인터페이스 맞추기**
-개발 중인 제어기 보드에 PC를 1:1로 연결해, BlueWhale이 상대 장비 역할을 대신했습니다. 정해진 ComID와 페이로드를 보내 보드가 올바르게 받고 응답하는지 확인하고, 데이터 길이와 필드 배치를 비트 단위로 대조해 양쪽 인터페이스를 맞췄습니다. 실제 상대 장비가 준비되기 전에 사양을 먼저 맞출 수 있었고, 수신 이력은 CSV로 남겨 협력사와 결과를 공유했습니다.
+개발 중인 제어기(PCB 보드)를 이더넷으로 연결해, BlueWhale이 상대 장비 역할을 대신했습니다. 정해진 ComID와 페이로드를 보내 보드가 올바르게 받고 응답하는지 확인하고, 데이터 길이와 필드 배치를 비트 단위로 대조해 양쪽 인터페이스를 맞췄습니다. 실제 상대 장비가 준비되기 전에 사양을 먼저 맞출 수 있었고, 수신 이력은 CSV로 남겨 협력사와 결과를 공유했습니다.
 
 ## 기술적으로 어려웠던 점
 
